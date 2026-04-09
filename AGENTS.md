@@ -27,7 +27,17 @@
 
 ## 安装到客户端
 
-将整个目录放入宿主环境的 skills 目录（例如 Cursor 的 skills 或 Claude 的 `~/.claude/skills/`），确保 Agent 能发现 `SKILL.md` 的 `name` 与 `description` 字段。
+### OpenClaw（小龙虾 / `docs.openclaw.ai` 体系）
+
+- **推荐一键**：`openclaw skills add https://github.com/wyq09/hoc-skills`（HTTPS；克隆到托管 skills 目录，见官方 [Skills](https://docs.openclaw.ai/tools/skills)）。
+- **UI**：Gateway 控制面板 Skills →「从 URL 添加」时，使用同一仓库 HTTPS 链接（具体文案随版本可能不同）。
+- **兜底**：`git clone` 到 `~/.openclaw/skills/hoc-skills`，或 OpenClaw 工作区下的 `skills/`（工作区 skills 优先级更高，见官方文档 precedence）。
+
+本仓库根目录即技能根（含 `SKILL.md`），符合 AgentSkills / OpenClaw 单技能包布局。
+
+### Cursor / Claude Code 等
+
+将整个目录放入宿主配置的 skills 路径（例如 `~/.claude/skills/cooklikehoc`），保证 `SKILL.md` 的 `name` 与 `description` 可被加载器发现。
 
 ## 维护提示
 
